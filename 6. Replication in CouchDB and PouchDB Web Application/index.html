@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Pokémon Offline-first Demo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- PouchDB core -->
+  <script src="https://unpkg.com/pouchdb@9.0.0/dist/pouchdb.min.js"></script>
+</head>
+<body>
+  <h1>Pokémon CRUD with PouchDB</h1>
+
+  <section class="card">
+    <h2>Connect</h2>
+    <div class="row">
+      <label>Remote CouchDB URL</label>
+      <input id="remoteUrl" size="50" value="http://127.0.0.1:5984/pokemon" />
+    </div>
+    <div class="row">
+      <label>Username</label>
+      <input id="username" placeholder="kastrel" />
+    </div>
+    <div class="row">
+      <label>Password</label>
+      <input id="password" type="password" placeholder="••••••••" />
+    </div>
+    <div class="row">
+      <button id="connectBtn">Connect & Sync</button>
+      <div id="status" class="mono">Not connected</div>
+    </div>
+    <p class="hint">
+      Tip: If Username is left blank the app will try to use your CouchDB session cookie
+      (eg. log in via Fauxton) with CORS enabled.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Create</h2>
+    <form id="createForm">
+      <!-- no manual id field; we auto-generate -->
+      <input id="name" placeholder="Name" required />
+      <input id="number" type="number" placeholder="Number" required />
+      <input id="type1" placeholder="Type 1" />
+      <button type="submit">Add</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Docs</h2>
+    <table id="docsTable">
+      <thead>
+        <tr>
+          <th>_id</th>
+          <th>Name</th>
+          <th>Number</th>
+          <th>Type 1</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
